@@ -1,0 +1,39 @@
+.complete-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 20px 0 40px;
+}
+
+.complete-house { position: relative; z-index: 1; }
+
+.complete-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.complete-thanks { font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+
+.complete-id {
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  background: var(--paper);
+  padding: 8px 16px;
+  border-radius: 999px;
+  align-self: center;
+}
+
+.complete-restart {
+  margin-top: 10px;
+  font-size: 0.82rem;
+}

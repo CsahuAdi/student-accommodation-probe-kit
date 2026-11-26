@@ -1,0 +1,32 @@
+.sticky-note {
+  position: relative;
+  border-radius: 6px 6px 10px 10px;
+  padding: 20px 18px;
+  box-shadow: 0 10px 20px rgba(88, 66, 40, 0.14), 0 2px 4px rgba(88, 66, 40, 0.08);
+  transform: rotate(var(--rotate, 0deg));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sticky-note:hover {
+  transform: rotate(0deg) scale(1.015);
+  box-shadow: 0 16px 28px rgba(88, 66, 40, 0.18);
+}
+
+.sticky-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 60px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 4px rgba(88, 66, 40, 0.12);
+}
+
+.sticky-blue { background: var(--blue); }
+.sticky-green { background: var(--green); }
+.sticky-yellow { background: var(--yellow); }
+.sticky-pink { background: var(--pink); }
+.sticky-purple { background: var(--purple); }
+.sticky-orange { background: var(--orange); }

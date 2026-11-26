@@ -1,0 +1,81 @@
+.probe-progress {
+  padding: 14px 16px 10px;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.probe-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.probe-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--orange-deep), var(--pink-deep));
+}
+
+.probe-progress-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.probe-progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.probe-progress-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  background: var(--paper);
+  box-shadow: var(--shadow-inset);
+  transition: all 0.2s ease;
+}
+
+.probe-progress-step.is-active .probe-progress-dot {
+  background: var(--orange-deep);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(232, 115, 74, 0.4);
+  transform: scale(1.12);
+}
+
+.probe-progress-step.is-done .probe-progress-dot {
+  background: var(--green-deep);
+  color: #fff;
+}
+
+.probe-progress-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.probe-progress-step.is-active .probe-progress-label { color: var(--ink); }
+
+@media (max-width: 420px) {
+  .probe-progress-label { display: none; }
+}
+
+@media (min-width: 640px) {
+  .probe-progress-dot { width: 36px; height: 36px; font-size: 1rem; }
+  .probe-progress-label { font-size: 0.72rem; }
+}

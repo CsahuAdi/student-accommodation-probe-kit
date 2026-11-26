@@ -1,0 +1,14 @@
+.confetti-burst {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  font-size: 1.6rem;
+  will-change: transform;
+}

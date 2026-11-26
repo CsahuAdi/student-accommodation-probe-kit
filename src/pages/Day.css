@@ -1,0 +1,100 @@
+.day-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.day-column {
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  border-top: 6px solid transparent;
+}
+
+.day-column-yellow { border-top-color: var(--yellow-deep); }
+.day-column-blue { border-top-color: var(--blue-deep); }
+.day-column-orange { border-top-color: var(--orange-deep); }
+.day-column-purple { border-top-color: var(--purple-deep); }
+
+.day-column-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.day-column-header span { font-size: 1.4rem; }
+.day-column-header h2 { font-size: 1rem; }
+
+.moment-card {
+  position: relative;
+  background: var(--bg-warm);
+  border-radius: var(--radius-sm);
+  padding: 12px 30px 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.moment-emoji { font-size: 1.2rem; }
+.moment-text { flex: 1; min-width: 0; font-size: 0.88rem; font-weight: 600; line-height: 1.35; }
+
+.moment-tags { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; padding-left: 30px; }
+.moment-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  background: var(--paper);
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
+
+.moment-delete {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 1rem;
+  line-height: 1;
+  width: 20px;
+  height: 20px;
+}
+.moment-delete:hover { color: var(--pink-deep); }
+
+.day-add-btn {
+  border: 2px dashed var(--line);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.day-add-btn:hover { border-color: var(--orange-deep); color: var(--orange-deep); }
+
+.day-composer {
+  background: var(--bg-warm);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.day-tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.day-composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (min-width: 760px) {
+  .day-grid { grid-template-columns: repeat(2, 1fr); }
+}

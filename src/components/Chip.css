@@ -1,0 +1,26 @@
+.chip {
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.chip:hover { transform: translateY(-1px); border-color: var(--ink-faint); }
+.chip:active { transform: translateY(0); }
+
+.chip.is-selected {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.chip-blue.is-selected { background: var(--blue); }
+.chip-green.is-selected { background: var(--green); }
+.chip-yellow.is-selected { background: var(--yellow); }
+.chip-pink.is-selected { background: var(--pink); }
+.chip-purple.is-selected { background: var(--purple); }
+.chip-orange.is-selected { background: var(--orange); }

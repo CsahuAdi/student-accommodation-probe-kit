@@ -1,0 +1,45 @@
+.option-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.option-btn {
+  flex: 1;
+  min-width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px;
+  transition: all 0.15s ease;
+}
+
+.option-btn:hover { transform: translateY(-2px); }
+.option-btn:active { transform: translateY(0) scale(0.97); }
+
+.option-emoji { font-size: 1.4rem; line-height: 1; }
+.option-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.option-btn.is-selected { border-color: transparent; box-shadow: var(--shadow-card); }
+.option-btn.is-selected .option-label { color: var(--ink); }
+
+.option-blue.is-selected { background: var(--blue); }
+.option-green.is-selected { background: var(--green); }
+.option-yellow.is-selected { background: var(--yellow); }
+.option-pink.is-selected { background: var(--pink); }
+.option-purple.is-selected { background: var(--purple); }
+.option-orange.is-selected { background: var(--orange); }
+
+.option-row-sm .option-btn { min-width: 60px; padding: 7px 5px; }
+.option-row-sm .option-emoji { font-size: 1.1rem; }
+.option-row-sm .option-label { font-size: 0.6rem; }

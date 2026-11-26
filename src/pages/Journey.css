@@ -1,0 +1,214 @@
+.journey-section { display: flex; flex-direction: column; gap: 12px; }
+
+.journey-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.journey-count {
+  font-size: 0.7rem;
+  background: var(--green);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.journey-timeline {
+  min-height: 90px;
+  background: var(--bg-warm);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-content: flex-start;
+}
+
+.journey-empty {
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: auto;
+  padding: 10px;
+  text-align: center;
+}
+
+.journey-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.jcard {
+  background: var(--paper);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  touch-action: none;
+  user-select: none;
+}
+
+.jcard-pool {
+  cursor: grab;
+  position: relative;
+  padding-right: 34px;
+}
+.jcard-pool.is-dragging { opacity: 0.35; }
+
+.jcard-icon { font-size: 1.2rem; }
+.jcard-label { font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+
+.jcard-add {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: var(--green);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.jcard-add:hover { background: var(--green-deep); color: #fff; }
+
+.jcard-timeline {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 132px;
+  gap: 6px;
+  cursor: default;
+}
+.jcard-timeline.is-dragging { opacity: 0.4; }
+
+.jcard-timeline-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jcard-step {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--orange);
+  font-size: 0.62rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jcard-grip {
+  flex: 1;
+  text-align: center;
+  color: var(--ink-faint);
+  cursor: grab;
+  font-size: 0.9rem;
+  touch-action: none;
+}
+
+.jcard-remove {
+  border: none;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 1rem;
+  line-height: 1;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.jcard-remove:hover { color: var(--pink-deep); }
+
+.jcard-timeline .jcard-icon { font-size: 1.3rem; }
+.jcard-timeline .jcard-label {
+  font-size: 0.76rem;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.jcard-markers {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.jcard-marker {
+  flex: 1;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 3px 0;
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+.jcard-marker:hover { opacity: 0.9; }
+.jcard-marker.is-active { opacity: 1; border-color: transparent; }
+.jcard-marker-green.is-active { background: var(--green); }
+.jcard-marker-orange.is-active { background: var(--orange); }
+.jcard-marker-purple.is-active { background: var(--purple); }
+
+.jcard-overlay {
+  box-shadow: var(--shadow-pop);
+  cursor: grabbing;
+}
+
+.journey-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  font-weight: 700;
+}
+
+.journey-legend-item {
+  background: var(--paper);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.journey-optional-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.optional-tag {
+  font-size: 0.65rem;
+  color: var(--ink-faint);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.journey-textarea {
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: var(--paper);
+  resize: vertical;
+  margin-top: 6px;
+}
+.journey-textarea:focus { outline: none; border-color: var(--blue-deep); }
+
+@media (min-width: 640px) {
+  .journey-timeline { padding: 20px; }
+  .jcard-timeline { min-width: 150px; }
+}

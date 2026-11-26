@@ -1,0 +1,99 @@
+.reality-panel {
+  padding: 8px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.reality-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reality-row:last-child { border-bottom: none; }
+
+.reality-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reality-category { font-weight: 700; font-size: 0.92rem; }
+
+.reality-note-toggle {
+  border: none;
+  background: transparent;
+  color: var(--blue-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.reality-axis {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reality-axis-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  width: 44px;
+}
+.reality-axis-label:last-child { text-align: right; }
+
+.reality-axis-options {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.reality-dot {
+  flex: 1;
+  aspect-ratio: 1;
+  max-width: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.reality-dot:hover { transform: scale(1.08); }
+.reality-dot.is-selected { border-color: transparent; box-shadow: var(--shadow-card); transform: scale(1.1); }
+.reality-dot-green.is-selected { background: var(--green); }
+.reality-dot-blue.is-selected { background: var(--blue); }
+.reality-dot-orange.is-selected { background: var(--orange); }
+.reality-dot-purple.is-selected { background: var(--purple); }
+
+.reality-photo-disclaimer {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  background: var(--yellow);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.reality-photo-error {
+  font-size: 0.78rem;
+  color: var(--pink-deep);
+  font-weight: 700;
+}
+
+.reality-photo-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.reality-photo-preview img {
+  max-width: 220px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
