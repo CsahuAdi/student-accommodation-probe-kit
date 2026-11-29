@@ -1,39 +1,60 @@
 .complete-stage {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 20px;
-  padding: 20px 0 40px;
+  gap: 18px;
 }
 
-.complete-house { position: relative; z-index: 1; }
-
 .complete-text {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 420px;
-  font-size: 1rem;
-  line-height: 1.55;
+  gap: 8px;
+  max-width: 520px;
   color: var(--ink-soft);
 }
 
-.complete-thanks { font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+.complete-thanks {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
 
 .complete-id {
   font-size: 0.85rem;
   color: var(--ink-faint);
+}
+
+.complete-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 620px;
+}
+
+.complete-ch-pill {
+  border: 1.5px solid var(--line);
   background: var(--paper);
-  padding: 8px 16px;
   border-radius: 999px;
-  align-self: center;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.complete-ch-pill.is-done {
+  background: var(--green);
+  border-color: var(--green-deep);
+}
+
+.complete-ch-pill.is-skipped {
+  border-style: dashed;
+  opacity: 0.8;
 }
 
 .complete-restart {
-  margin-top: 10px;
-  font-size: 0.82rem;
+  margin-top: 8px;
 }

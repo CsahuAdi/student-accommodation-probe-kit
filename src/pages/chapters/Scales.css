@@ -1,0 +1,124 @@
+.scales-names {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .scales-names { grid-template-columns: 1fr 1fr; }
+}
+
+.scales-names input,
+.scales-gut-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+}
+
+.scales-visual {
+  padding: 26px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.scales-beam {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 4px solid var(--ink-soft);
+  padding-bottom: 12px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scales-pan {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scales-pan.is-chosen {
+  background: var(--green);
+  border: 1.5px solid var(--green-deep);
+}
+
+.scales-pan.is-rejected {
+  background: var(--pink);
+  border: 1.5px solid var(--pink-deep);
+}
+
+.pan-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.pan-count {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.scales-fulcrum {
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+  line-height: 1;
+  margin-top: -2px;
+}
+
+.scales-factors-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scales-hint {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.scales-factors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scales-factor-chip {
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scales-factor-chip small {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.scales-factor-chip.is-chosen {
+  background: var(--green);
+  border-color: var(--green-deep);
+}
+
+.scales-factor-chip.is-rejected {
+  background: var(--pink);
+  border-color: var(--pink-deep);
+}

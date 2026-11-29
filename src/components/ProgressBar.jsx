@@ -1,37 +1,65 @@
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { CHAPTERS } from '../utils/constants';
+import { useProbeState, useProbeActions } from '../context/ProbeContext';
 import './ProgressBar.css';
 
-const ACTIVITIES = [
-  { key: 'journey', label: 'Journey', icon: '🗺️' },
-  { key: 'detective', label: 'Detective', icon: '🔎' },
-  { key: 'priorities', label: 'Priorities', icon: '💸' },
-  { key: 'reality', label: 'Reality', icon: '📸' },
-  { key: 'day', label: '24 Hours', icon: '🌅' },
-  { key: 'wand', label: 'Magic Wand', icon: '🪄' },
-];
-
 export default function ProgressBar({ currentKey }) {
-  const currentIndex = ACTIVITIES.findIndex((a) => a.key === currentKey);
-  const pct = currentIndex < 0 ? 0 : ((currentIndex + 1) / ACTIVITIES.length) * 100;
+  const navigate = useNavigate();
+  const state = useProbeState();
+  const { setPath } = useProbeActions();
+
+  const statusMap = state.chapterStatus || {};
+  const completedCount = CHAPTERS.filter((c) => statusMap[c.key] === 'done').length;
+  const pct = Math.round((completedCount / CHAPTERS.length) * 100);
+
+  function goTo(path) {
+    setPath(path);
+    navigate(path);
+  }
 
   return (
     <div className="probe-progress">
+      <div className="probe-progress-top">
+        <button type="button" className="probe-map-pill" onClick={() => goTo('/map')}>
+          🗺️ Story Map
+        </button>
+        <span className="probe-progress-summary">
+          {completedCount} of {CHAPTERS.length} done
+        </span>
+        <button type="button" className="probe-finish-pill" onClick={() => goTo('/complete')}>
+          Review & Submit →
+        </button>
+      </div>
+
       <div className="probe-progress-track">
         <motion.div
           className="probe-progress-fill"
           initial={false}
-          animate={{ width: `${pct}%` }}
+          animate={{ width: `${Math.max(pct, 6)}%` }}
           transition={{ type: 'spring', stiffness: 120, damping: 20 }}
         />
       </div>
-      <div className="probe-progress-steps">
-        {ACTIVITIES.map((a, i) => {
-          const state = i < currentIndex ? 'done' : i === currentIndex ? 'active' : 'upcoming';
+
+      <div className="probe-progress-steps" role="navigation" aria-label="Chapters">
+        {CHAPTERS.map((c) => {
+          const st = statusMap[c.key] || 'untouched';
+          const isActive = c.key === currentKey;
+          const badge = st === 'done' ? '✓' : st === 'skipped' ? '↷' : c.icon;
           return (
-            <div className={`probe-progress-step is-${state}`} key={a.key} title={a.label}>
-              <span className="probe-progress-dot">{state === 'done' ? '✓' : a.icon}</span>
-              <span className="probe-progress-label">{a.label}</span>
-            </div>
+            <button
+              type="button"
+              key={c.key}
+              onClick={() => goTo(c.path)}
+              className={`probe-progress-step is-${st} ${isActive ? 'is-active' : ''}`}
+              title={`${c.title} (${st})`}
+              aria-current={isActive ? 'step' : undefined}
+            >
+              <span className="probe-progress-dot">{isActive ? c.icon : badge}</span>
+              <span className="probe-progress-label">
+                {c.number}. {c.shortLabel}
+              </span>
+            </button>
           );
         })}
       </div>

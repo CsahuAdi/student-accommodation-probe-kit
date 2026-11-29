@@ -1,10 +1,4 @@
-// Client-side export helpers for the researcher dashboard.
-// Everything runs in-browser against the localStorage "database" —
-// see src/context/ProbeContext.jsx for where a real backend would slot in.
-
-import { JOURNEY_CARDS } from './constants';
-
-const CARD_LABEL = Object.fromEntries(JOURNEY_CARDS.map((c) => [c.id, c.label]));
+// Client-side export helpers for the 9-chapter probe responses.
 
 function escapeCSVCell(value) {
   if (value == null) return '';
@@ -19,34 +13,43 @@ const CSV_COLUMNS = [
   ['participantId', (r) => r.participantId],
   ['startedAt', (r) => r.startedAt],
   ['completedAt', (r) => r.completedAt],
-  ['journey_stages', (r) => r.activity1.stages.map((id) => CARD_LABEL[id] || id).join(' -> ')],
-  ['journey_helpful', (r) => stageLabel(r.activity1.helpfulStageId)],
-  ['journey_frustrating', (r) => stageLabel(r.activity1.frustratingStageId)],
-  ['journey_uncertain', (r) => stageLabel(r.activity1.uncertainStageId)],
-  ['journey_comment', (r) => r.activity1.comment],
-  ['detective_trust', (r) => r.activity2.trust],
-  ['detective_missing_info', (r) => r.activity2.missing],
-  ['detective_missing_other', (r) => r.activity2.missingOther],
-  ['detective_visit_decision', (r) => r.activity2.visitDecision],
-  ['detective_reason', (r) => r.activity2.reason],
-  ['priorities_selected', (r) => r.activity3.selected],
-  ['priorities_non_negotiable', (r) => r.activity3.nonNegotiable],
-  ['priorities_reason', (r) => r.activity3.reason],
-  ['reality_responses', (r) => r.activity4.responses],
-  ['reality_pleasant_surprise', (r) => r.activity4.pleasantSurprise],
-  ['reality_disappointment', (r) => r.activity4.disappointment],
-  ['reality_photo_attached', (r) => (r.activity4.photo ? 'yes' : 'no')],
-  ['day_moments', (r) => r.activity5.moments],
-  ['wand_wish1', (r) => r.activity6.wish1],
-  ['wand_wish2', (r) => r.activity6.wish2],
-  ['wand_wish3', (r) => r.activity6.wish3],
-  ['wand_sentence', (r) => r.activity6.sentence],
+  ['chapterStatus', (r) => r.chapterStatus],
+  ['ch0_type', (r) => r.chapters?.passport?.type],
+  ['ch0_area', (r) => r.chapters?.passport?.area],
+  ['ch0_duration', (r) => r.chapters?.passport?.duration],
+  ['ch0_stickers', (r) => r.chapters?.passport?.stickers],
+  ['ch1_spark_timeline', (r) => r.chapters?.spark?.timeline],
+  [
+    'ch1_spark_final_helper',
+    (r) => {
+      const uid = r.chapters?.spark?.finalHelperUid;
+      if (!uid) return '';
+      return (r.chapters?.spark?.timeline || []).find((t) => t.uid === uid)?.label || '';
+    },
+  ],
+  ['ch2_wishlist_coins', (r) => r.chapters?.wishlist?.coins],
+  ['ch2_realised_after', (r) => r.chapters?.wishlist?.realisedAfter],
+  ['ch3_funnel_counts', (r) => r.chapters?.funnel?.counts],
+  ['ch3_funnel_drop_reasons', (r) => r.chapters?.funnel?.dropReasons],
+  ['ch4_trust_place', (r) => r.chapters?.trust?.placeName],
+  ['ch4_green_flags', (r) => r.chapters?.trust?.greenFlags],
+  ['ch4_red_flags', (r) => r.chapters?.trust?.redFlags],
+  ['ch4_verified_by', (r) => r.chapters?.trust?.verifiedBy],
+  ['ch5_advertised_rent', (r) => r.chapters?.money?.advertisedRent],
+  ['ch5_actual_rent', (r) => r.chapters?.money?.actualRent],
+  ['ch5_skipped_brokers', (r) => r.chapters?.money?.skippedBrokers],
+  ['ch5_extras', (r) => r.chapters?.money?.extras],
+  ['ch6_rollercoaster_moods', (r) => r.chapters?.rollercoaster?.moods],
+  ['ch6_hardest_stage', (r) => r.chapters?.rollercoaster?.hardestStage],
+  ['ch6_hardest_note', (r) => r.chapters?.rollercoaster?.hardestNote],
+  ['ch7_scales_chosen', (r) => r.chapters?.scales?.chosenFactors],
+  ['ch7_scales_rejected', (r) => r.chapters?.scales?.rejectedFactors],
+  ['ch7_scales_gut_note', (r) => r.chapters?.scales?.gutNote],
+  ['ch8_wish1', (r) => r.chapters?.wand?.wish1],
+  ['ch8_wish2', (r) => r.chapters?.wand?.wish2],
+  ['ch8_wish3', (r) => r.chapters?.wand?.wish3],
+  ['ch8_change_one_thing', (r) => r.chapters?.wand?.changeOneThing],
 ];
-
-function stageLabel(cardId) {
-  if (!cardId) return '';
-  return CARD_LABEL[cardId] || cardId;
-}
 
 export function responsesToCSV(responses) {
   const header = CSV_COLUMNS.map(([name]) => name).join(',');
@@ -70,7 +73,7 @@ export function downloadFile(filename, content, mime) {
 
 export function exportJSON(responses) {
   downloadFile(
-    `home-away-from-home_responses_${Date.now()}.json`,
+    `room-hunt-probe_responses_${Date.now()}.json`,
     JSON.stringify(responses, null, 2),
     'application/json'
   );
@@ -78,7 +81,7 @@ export function exportJSON(responses) {
 
 export function exportCSV(responses) {
   downloadFile(
-    `home-away-from-home_responses_${Date.now()}.csv`,
+    `room-hunt-probe_responses_${Date.now()}.csv`,
     responsesToCSV(responses),
     'text/csv'
   );

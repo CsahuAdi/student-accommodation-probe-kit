@@ -1,7 +1,47 @@
 .probe-progress {
-  padding: 14px 16px 10px;
+  padding: 12px 14px 8px;
   max-width: 840px;
   margin: 0 auto;
+  width: 100%;
+}
+
+.probe-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.probe-map-pill,
+.probe-finish-pill {
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.probe-map-pill:hover,
+.probe-finish-pill:hover {
+  transform: translateY(-1px);
+  background: var(--bg-warm);
+}
+
+.probe-finish-pill {
+  border-color: var(--orange-deep);
+  color: var(--orange-deep);
+}
+
+.probe-progress-summary {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
 }
 
 .probe-progress-track {
@@ -9,20 +49,24 @@
   border-radius: 999px;
   background: var(--line);
   overflow: hidden;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .probe-progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--orange-deep), var(--pink-deep));
+  background: linear-gradient(90deg, var(--orange-deep), var(--green-deep));
 }
 
 .probe-progress-steps {
   display: flex;
   justify-content: space-between;
   gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
 }
+.probe-progress-steps::-webkit-scrollbar { display: none; }
 
 .probe-progress-step {
   display: flex;
@@ -30,32 +74,46 @@
   align-items: center;
   gap: 4px;
   flex: 1;
-  min-width: 0;
+  min-width: 34px;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .probe-progress-dot {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   background: var(--paper);
   box-shadow: var(--shadow-inset);
   transition: all 0.2s ease;
+}
+
+.probe-progress-step.is-done .probe-progress-dot {
+  background: var(--green-deep);
+  color: #fff;
+}
+
+.probe-progress-step.is-skipped .probe-progress-dot {
+  background: var(--bg-warm);
+  color: var(--ink-soft);
+  border: 1.5px dashed var(--ink-faint);
+}
+
+.probe-progress-step.is-in_progress .probe-progress-dot {
+  background: var(--yellow);
 }
 
 .probe-progress-step.is-active .probe-progress-dot {
   background: var(--orange-deep);
   color: #fff;
   box-shadow: 0 4px 12px rgba(232, 115, 74, 0.4);
-  transform: scale(1.12);
-}
-
-.probe-progress-step.is-done .probe-progress-dot {
-  background: var(--green-deep);
-  color: #fff;
+  transform: scale(1.1);
 }
 
 .probe-progress-label {
@@ -71,11 +129,12 @@
 
 .probe-progress-step.is-active .probe-progress-label { color: var(--ink); }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .probe-progress-label { display: none; }
+  .probe-progress-summary { display: none; }
 }
 
 @media (min-width: 640px) {
   .probe-progress-dot { width: 36px; height: 36px; font-size: 1rem; }
-  .probe-progress-label { font-size: 0.72rem; }
+  .probe-progress-label { font-size: 0.7rem; }
 }

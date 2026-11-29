@@ -1,0 +1,69 @@
+.wand-starters-card {
+  padding: 14px 16px;
+}
+
+.wand-starters-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.wand-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wand-starter-chip {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.wand-starter-chip:hover {
+  background: var(--purple);
+}
+
+.wand-wishes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wand-wish-card {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 5px solid var(--purple-deep);
+}
+
+.wand-wish-card label,
+.wand-finale-card label {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.wand-wish-card input,
+.wand-finale-card textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+}
+
+.wand-finale-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: linear-gradient(180deg, #fffdf9 0%, #fef4e8 100%);
+  border: 1.5px solid var(--orange);
+}

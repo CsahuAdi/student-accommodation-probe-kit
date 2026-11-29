@@ -1,0 +1,138 @@
+.wishlist-jar {
+  padding: 16px 18px;
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  border: 1.5px solid var(--line);
+}
+
+.wishlist-jar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.wishlist-jar-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.wishlist-jar-count {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.wishlist-reset {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.wishlist-meter {
+  height: 8px;
+  background: var(--bg-warm);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.wishlist-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--yellow-deep), var(--orange-deep));
+  transition: width 0.2s ease;
+}
+
+.wishlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wishlist-row {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1.5px solid transparent;
+}
+
+.wishlist-row.is-funded {
+  border-color: var(--yellow-deep);
+  background: #fffcf0;
+}
+
+.wishlist-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wishlist-row-icon {
+  font-size: 1.3rem;
+}
+
+.wishlist-row-label {
+  font-weight: 700;
+  flex: 1;
+}
+
+.wishlist-row-coins {
+  font-weight: 700;
+  color: var(--orange-deep);
+  min-width: 48px;
+  text-align: right;
+}
+
+.wishlist-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.coin-btn {
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.coin-btn.is-plus {
+  background: var(--yellow);
+  border-color: var(--yellow-deep);
+}
+
+.coin-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.surprise-pill {
+  margin-left: auto;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.surprise-pill.is-active {
+  background: var(--purple);
+  border-color: var(--purple-deep);
+  color: var(--ink);
+}
+
+.wishlist-custom-input {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  font-size: 0.9rem;
+}

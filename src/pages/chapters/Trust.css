@@ -1,0 +1,84 @@
+.trust-place-card,
+.trust-board,
+.trust-shelf {
+  padding: 18px;
+}
+
+.trust-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.trust-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+}
+
+.trust-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .trust-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.trust-board h3,
+.trust-shelf h3 {
+  font-size: 0.98rem;
+  margin-bottom: 12px;
+}
+
+.trust-board.is-green {
+  border-top: 5px solid var(--green-deep);
+}
+
+.trust-board.is-red {
+  border-top: 5px solid var(--terrible);
+}
+
+.trust-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trust-chip {
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.trust-chip.is-green-active {
+  background: var(--green);
+  border-color: var(--green-deep);
+}
+
+.trust-chip.is-red-active {
+  background: var(--pink);
+  border-color: var(--pink-deep);
+}
+
+.trust-chip.is-verify-active {
+  background: var(--blue);
+  border-color: var(--blue-deep);
+}
+
+.trust-note-input {
+  margin-top: 14px;
+}

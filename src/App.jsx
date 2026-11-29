@@ -2,12 +2,16 @@ import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { ProbeProvider } from './context/ProbeContext';
 import Welcome from './pages/Welcome';
-import Journey from './pages/Journey';
-import Detective from './pages/Detective';
-import Priorities from './pages/Priorities';
-import Reality from './pages/Reality';
-import Day from './pages/Day';
-import Wand from './pages/Wand';
+import StoryMap from './pages/StoryMap';
+import Passport from './pages/chapters/Passport';
+import Spark from './pages/chapters/Spark';
+import Wishlist from './pages/chapters/Wishlist';
+import Funnel from './pages/chapters/Funnel';
+import Trust from './pages/chapters/Trust';
+import Money from './pages/chapters/Money';
+import Rollercoaster from './pages/chapters/Rollercoaster';
+import Scales from './pages/chapters/Scales';
+import WandChapter from './pages/chapters/WandChapter';
 import Complete from './pages/Complete';
 import Researcher from './pages/Researcher';
 
@@ -17,12 +21,16 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Welcome />} />
-        <Route path="/journey" element={<Journey />} />
-        <Route path="/detective" element={<Detective />} />
-        <Route path="/priorities" element={<Priorities />} />
-        <Route path="/reality" element={<Reality />} />
-        <Route path="/day" element={<Day />} />
-        <Route path="/wand" element={<Wand />} />
+        <Route path="/map" element={<StoryMap />} />
+        <Route path="/chapter/0" element={<Passport />} />
+        <Route path="/chapter/1" element={<Spark />} />
+        <Route path="/chapter/2" element={<Wishlist />} />
+        <Route path="/chapter/3" element={<Funnel />} />
+        <Route path="/chapter/4" element={<Trust />} />
+        <Route path="/chapter/5" element={<Money />} />
+        <Route path="/chapter/6" element={<Rollercoaster />} />
+        <Route path="/chapter/7" element={<Scales />} />
+        <Route path="/chapter/8" element={<WandChapter />} />
         <Route path="/complete" element={<Complete />} />
         <Route path="/researcher" element={<Researcher />} />
       </Routes>

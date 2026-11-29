@@ -1,71 +1,87 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
 import { KEYS, readJSON, writeJSON, removeKey } from '../utils/storage';
 import { nextParticipantId } from '../utils/id';
+import { CHAPTERS } from '../utils/constants';
+import { submitResponseToBackend } from '../utils/api';
 
-// ---------------------------------------------------------------------------
-// This is the local-storage "database" for the probe. It is intentionally
-// framed as a small persistence boundary (loadDraft / saveDraft / commitResponse)
-// so swapping it for a real backend later is a matter of replacing the bodies
-// of those three functions.
-//
-// TO CONNECT SUPABASE / FIREBASE FOR MULTI-PARTICIPANT REMOTE COLLECTION:
-//   1. Replace `commitResponse()` below with an insert into a `responses`
-//      table (Supabase) or a `responses` collection (Firestore), keyed by
-//      participantId.
-//   2. Replace `loadAllResponses()` in researcher data hooks with a fetch
-//      query against that table/collection instead of KEYS.RESPONSES.
-//   3. Keep the draft autosave (KEYS.DRAFT) in localStorage regardless —
-//      it's per-device UX, not research data, so it doesn't need a server.
-//   4. Participant IDs can be generated the same way (sequential counter
-//      stored server-side, e.g. a Postgres sequence) to keep them anonymous.
-// ---------------------------------------------------------------------------
+function initialChapterStatus() {
+  return Object.fromEntries(CHAPTERS.map((c) => [c.key, 'untouched']));
+}
 
 function emptyResponse() {
   return {
+    version: 2,
     participantId: nextParticipantId(),
     startedAt: new Date().toISOString(),
     completedAt: null,
     lastPath: '/',
-    activity1: {
-      stages: [],
-      helpfulStageId: null,
-      frustratingStageId: null,
-      uncertainStageId: null,
-      comment: '',
-    },
-    activity2: {
-      trust: {},
-      missing: [],
-      missingOther: '',
-      visitDecision: null,
-      reason: '',
-    },
-    activity3: {
-      selected: [],
-      nonNegotiable: null,
-      reason: '',
-    },
-    activity4: {
-      responses: {},
-      pleasantSurprise: '',
-      disappointment: '',
-      photo: null,
-    },
-    activity5: {
-      moments: [],
-    },
-    activity6: {
-      wish1: '',
-      wish2: '',
-      wish3: '',
-      sentence: '',
+    chapterStatus: initialChapterStatus(),
+    chapters: {
+      passport: {
+        type: null,
+        area: '',
+        duration: '',
+        stickers: [],
+      },
+      spark: {
+        timeline: [], // [{ uid, id, label, icon, note }]
+        finalHelperUid: null,
+      },
+      wishlist: {
+        coins: {}, // { [factorId]: number }
+        customLabel: '',
+        customCoins: 0,
+        realisedAfter: [], // factorIds realised only after moving in
+      },
+      funnel: {
+        counts: { heard: '', shortlisted: '', called: '', visited: '', chosen: '' },
+        dropReasons: {}, // { 'heard->shortlisted': string, ... }
+      },
+      trust: {
+        placeName: '',
+        greenFlags: [],
+        redFlags: [],
+        verifiedBy: [],
+        customNote: '',
+      },
+      money: {
+        advertisedRent: '',
+        actualRent: '',
+        skippedBrokers: false,
+        extras: {
+          deposit: '',
+          brokerage: '',
+          electricity: '',
+          food: '',
+          maintenance: '',
+          laundry: '',
+        },
+      },
+      rollercoaster: {
+        moods: { need: 3, discover: 3, visit: 3, verify: 3, decide: 3, movein: 4 },
+        hardestStage: null,
+        hardestNote: '',
+      },
+      scales: {
+        chosenLabel: '',
+        rejectedLabel: '',
+        chosenFactors: [],
+        rejectedFactors: [],
+        gutNote: '',
+      },
+      wand: {
+        wish1: '',
+        wish2: '',
+        wish3: '',
+        changeOneThing: '',
+      },
     },
   };
 }
 
 function loadDraft() {
   const saved = readJSON(KEYS.DRAFT, null);
-  if (saved) return saved;
+  if (saved && saved.version === 2 && saved.chapters) return saved;
   const fresh = emptyResponse();
   writeJSON(KEYS.DRAFT, fresh);
   return fresh;
@@ -76,12 +92,30 @@ const ProbeDispatchContext = createContext(null);
 
 function reducer(state, action) {
   switch (action.type) {
-    case 'PATCH_ACTIVITY':
-      return { ...state, [action.activity]: { ...state[action.activity], ...action.patch } };
+    case 'PATCH_CHAPTER': {
+      const prevStatus = state.chapterStatus?.[action.chapter] || 'untouched';
+      const nextStatus = prevStatus === 'untouched' ? 'in_progress' : prevStatus;
+      return {
+        ...state,
+        chapterStatus: { ...state.chapterStatus, [action.chapter]: nextStatus },
+        chapters: {
+          ...state.chapters,
+          [action.chapter]: {
+            ...state.chapters[action.chapter],
+            ...action.patch,
+          },
+        },
+      };
+    }
+    case 'SET_CHAPTER_STATUS':
+      return {
+        ...state,
+        chapterStatus: { ...state.chapterStatus, [action.chapter]: action.status },
+      };
     case 'SET_PATH':
       return { ...state, lastPath: action.path };
     case 'SUBMIT':
-      return { ...state, completedAt: action.completedAt };
+      return { ...state, completedAt: action.completedAt, storageResult: action.storageResult };
     case 'RESTART':
       return action.fresh;
     default:
@@ -114,21 +148,22 @@ export function useProbeActions() {
   if (!dispatch) throw new Error('useProbeActions must be used within ProbeProvider');
   return useMemo(
     () => ({
-      patchActivity(activity, patch) {
-        dispatch({ type: 'PATCH_ACTIVITY', activity, patch });
+      patchChapter(chapter, patch) {
+        dispatch({ type: 'PATCH_CHAPTER', chapter, patch });
+      },
+      setChapterStatus(chapter, status) {
+        dispatch({ type: 'SET_CHAPTER_STATUS', chapter, status });
       },
       setPath(path) {
         dispatch({ type: 'SET_PATH', path });
       },
-      submit(finalState) {
+      async submit(finalState) {
         const completedAt = new Date().toISOString();
         const completed = { ...finalState, completedAt };
-        const all = readJSON(KEYS.RESPONSES, []);
-        all.push(completed);
-        writeJSON(KEYS.RESPONSES, all);
+        const storageResult = await submitResponseToBackend(completed);
         removeKey(KEYS.DRAFT);
-        dispatch({ type: 'SUBMIT', completedAt });
-        return completed;
+        dispatch({ type: 'SUBMIT', completedAt, storageResult });
+        return { completed, storageResult };
       },
       restart() {
         const fresh = emptyResponse();
@@ -138,8 +173,4 @@ export function useProbeActions() {
     }),
     [dispatch]
   );
-}
-
-export function loadAllResponses() {
-  return readJSON(KEYS.RESPONSES, []);
 }

@@ -11,8 +11,7 @@ export default function Welcome() {
 
   const hasProgress = state.lastPath && state.lastPath !== '/' && !state.completedAt;
 
-  function go() {
-    const dest = hasProgress ? state.lastPath : '/journey';
+  function go(dest) {
     setPath(dest);
     navigate(dest);
   }
@@ -22,55 +21,64 @@ export default function Welcome() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
         className="welcome-hero"
       >
-        <HouseIllustration size={140} />
-        <h1>Home Away From Home 🏠</h1>
+        <HouseIllustration size={130} />
+        <h1>The Room Hunt: Your Story 🏠</h1>
         <p className="welcome-subtitle">
-          A tiny exploration of what it's really like finding and living in student accommodation.
+          A 9-chapter interactive story of how you found, verified, and chose your student accommodation.
         </p>
       </motion.div>
 
       <motion.div
         className="card welcome-note"
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+        transition={{ duration: 0.45, delay: 0.08, ease: 'easeOut' }}
       >
-        <p>There are no right or wrong answers.</p>
-        <p>Write, choose, drag, react, doodle — whatever feels natural.</p>
-        <p>We're interested in your actual experiences, not perfect answers.</p>
+        <p>There are no right or wrong answers—mostly quick taps, coins, and sliders.</p>
+        <p><strong>Fill in any order</strong> you like, and <strong>skip any chapter</strong> that doesn’t fit.</p>
         <p className="welcome-note-muted">
-          Your responses will only be used for our college UX research project.
+          Your progress auto-saves on this device so you can go at your own pace.
         </p>
       </motion.div>
 
       <motion.div
         className="welcome-stats"
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
+        transition={{ duration: 0.45, delay: 0.16, ease: 'easeOut' }}
       >
-        <div className="welcome-stat">⏱ About 15–20 minutes</div>
-        <div className="welcome-stat">🎯 6 mini activities</div>
-        <div className="welcome-stat">🔒 Research purposes only</div>
+        <div className="welcome-stat">⏱ ~7–10 minutes</div>
+        <div className="welcome-stat">📖 9 mini chapters</div>
+        <div className="welcome-stat">↷ Skip anything</div>
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3, ease: 'easeOut' }}
+        transition={{ duration: 0.45, delay: 0.24, ease: 'easeOut' }}
         className="welcome-cta"
       >
-        <button className="btn btn-primary btn-lg" onClick={go}>
-          {hasProgress ? 'Continue Exploring →' : 'Start Exploring →'}
+        <button
+          className="btn btn-primary btn-lg"
+          onClick={() => go(hasProgress ? state.lastPath : '/chapter/0')}
+        >
+          {hasProgress ? 'Continue Your Story →' : 'Start Chapter 0 →'}
+        </button>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => go('/map')}
+        >
+          🗺️ Pick from Story Map
         </button>
         {hasProgress && <p className="welcome-resume-hint">Picking up right where you left off.</p>}
       </motion.div>
 
       <p className="welcome-anon">
-        You'll be known only as an anonymous participant ID ({state.participantId}) — no name, phone number, or address needed.
+        Anonymous Participant ID: <strong>{state.participantId}</strong> • Used only for our college UX research.
       </p>
     </div>
   );
