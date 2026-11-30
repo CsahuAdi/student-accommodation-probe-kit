@@ -9,11 +9,19 @@ export async function getResponsesCollection() {
     return null;
   }
 
-  if (!cachedClient) {
-    cachedClient = new MongoClient(uri);
-    await cachedClient.connect();
-    const dbName = process.env.MONGODB_DB || 'room_hunt_probe';
-    cachedDb = cachedClient.db(dbName);
+  if (!cachedClient || !cachedDb) {
+    const client = new MongoClient(uri);
+    try {
+      await client.connect();
+      const dbName = process.env.MONGODB_DB || 'room_hunt_probe';
+      cachedClient = client;
+      cachedDb = client.db(dbName);
+    } catch (err) {
+      cachedClient = null;
+      cachedDb = null;
+      await client.close().catch(() => {});
+      throw err;
+    }
   }
 
   return cachedDb.collection('responses');
